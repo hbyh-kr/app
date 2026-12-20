@@ -13,17 +13,28 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=2">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
 <style>
-html,body{margin:0;height:100%;overflow:hidden;background:#fff}
-iframe{position:fixed;inset:0;width:100%;height:100%;border:0}
+html,body{margin:0;height:100%;overflow:hidden;background:#000}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#000}
+#splash{position:fixed;inset:0;z-index:5;background:#000 url(/bg-wide.jpg) right top/cover no-repeat;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .5s}
+@media (orientation:portrait){#splash{background:#000 url(/bg-tall.jpg) right top/100% auto no-repeat}}
+#splash.off{opacity:0;pointer-events:none}
+#splash .logo{width:min(36vw,36vh,260px);height:auto}
+#pick{display:none;margin-top:44px;text-align:center;font-family:sans-serif}
+#pick button{display:block;margin:0 auto 12px;font-size:16px;padding:14px 22px;border-radius:12px;width:260px;cursor:pointer}
+#pick .c{border:0;background:#02fa1f;color:#000;font-weight:700}
+#pick .g{border:1px solid #2f5a3a;background:rgba(0,0,0,.5);color:#d7f5dc}
+#pick p{color:#7c9a84;font-size:13px;margin:6px 0 0}
 </style>
 </head>
 <body>
 <iframe id="app" title="HBYH 업무" allow="clipboard-read; clipboard-write; camera; geolocation" allowfullscreen></iframe>
-<div id="pick" style="display:none;position:fixed;inset:0;background:#fff;font-family:sans-serif;text-align:center;padding:80px 20px">
-  <h2 style="margin:0 0 24px">HBYH 업무</h2>
-  <p><button data-m="c" style="font-size:17px;padding:14px 22px;border:0;border-radius:10px;background:#1a73e8;color:#fff;width:260px">회사 계정 (@hbyh.kr)</button></p>
-  <p><button data-m="g" style="font-size:17px;padding:14px 22px;border:1px solid #ccc;border-radius:10px;background:#fff;width:260px">다른 구글 계정 (지메일)</button></p>
-  <p style="color:#777;font-size:13px">처음 한 번만 고르면 다음부터 바로 열려요.</p>
+<div id="splash">
+  <img class="logo" src="/logo.png" alt="hbyh">
+  <div id="pick">
+    <button class="c" data-m="c">회사 계정 (@hbyh.kr)</button>
+    <button class="g" data-m="g">다른 구글 계정 (지메일)</button>
+    <p>처음 한 번만 고르면 다음부터 바로 열려요.</p>
+  </div>
 </div>
 <script>
 (function () {
@@ -35,7 +46,15 @@ iframe{position:fixed;inset:0;width:100%;height:100%;border:0}
   if (q.get('mode') === 'c' || q.get('mode') === 'g') { try { localStorage.setItem('hbyh_mode', q.get('mode')); } catch (e) {} q.delete('mode'); }
   var mode = ''; try { mode = localStorage.getItem('hbyh_mode') || ''; } catch (e) {}
   q.set('shell', '1');
-  function open(m) { document.getElementById('pick').style.display = 'none'; document.getElementById('app').src = URLS[m] + '?' + q.toString(); }
+  var sp = document.getElementById('splash');
+  function hide() { sp.classList.add('off'); setTimeout(function () { sp.style.display = 'none'; }, 600); }
+  function open(m) {
+    document.getElementById('pick').style.display = 'none';
+    var f = document.getElementById('app'), t0 = Date.now();
+    f.onload = function () { setTimeout(hide, Math.max(0, 900 - (Date.now() - t0))); };
+    setTimeout(hide, 12000);
+    f.src = URLS[m] + '?' + q.toString();
+  }
   if (URLS[mode]) open(mode);
   else {
     document.getElementById('pick').style.display = 'block';
