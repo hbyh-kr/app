@@ -40,7 +40,8 @@ iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#000}
 <script>
 (function () {
   var ID = 'AKfycbwU4JouFvmOr7r6XHo8qf6IQZQ3gNh4nwWrxgTRBZ_lyue-1VWHOU-l9o76I2U6_MMf';
-  var URLS = { c: 'https://script.google.com/a/macros/hbyh.kr/s/' + ID + '/exec', g: 'https://script.google.com/macros/s/' + ID + '/exec' };
+  var ID_G = 'AKfycby0Cno6iQsuo9lXDvZdTt1S-qAilU9qEoSE0prxoi3qRKMkIhOSNKoJkUsSHKk50tCS'; // 지메일용: 누구나 열기(앱 자체 로그인)
+  var URLS = { c: 'https://script.google.com/a/macros/hbyh.kr/s/' + ID + '/exec', g: 'https://script.google.com/macros/s/' + ID_G + '/exec' };
   var q = new URLSearchParams(location.search);
   var h = location.hash.match(/tk=([a-f0-9]{64})/);
   if (h) { q.set('tk', h[1]); try { localStorage.setItem('hbyh_mode', 'g'); } catch (e) {} history.replaceState(null, '', location.pathname + location.search); }
