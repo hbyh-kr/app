@@ -31,6 +31,20 @@ iframe{position:fixed;left:0;right:0;bottom:0;top:env(titlebar-area-height,0px);
 </head>
 <body>
 <iframe id="app" title="HBYH 업무" allow="clipboard-read; clipboard-write; camera; geolocation" allowfullscreen></iframe>
+<script>
+/* 12/22: 설치 앱이 아직 창 조절 줄 겹침 모드(window-controls-overlay)면 그 높이만큼 앱 화면을 내림 */
+(function(){
+  var f=document.getElementById('app');
+  function fit(){
+    var o=navigator.windowControlsOverlay, h=0;
+    if(o&&o.visible){ try{ var r=o.getTitlebarAreaRect(); h=Math.max(r.height||0,r.y+r.height||0); }catch(e){} if(!h) h=40; }
+    f.style.top=h+'px'; f.style.height='calc(100% - '+h+'px)';
+  }
+  fit();
+  if(navigator.windowControlsOverlay&&navigator.windowControlsOverlay.addEventListener) navigator.windowControlsOverlay.addEventListener('geometrychange',fit);
+  window.addEventListener('resize',fit);
+})();
+</script>
 <div id="splash">
   <img class="logo" src="/logo.png?v=2" alt="hbyh">
   <div id="pick">
