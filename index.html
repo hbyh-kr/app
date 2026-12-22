@@ -65,6 +65,12 @@ iframe{position:fixed;left:0;right:0;bottom:0;top:env(titlebar-area-height,0px);
       b.onclick = function (ev) { if (ev) ev.preventDefault(); var m = b.getAttribute('data-m'); try { localStorage.setItem('hbyh_mode', m); } catch (e) {} open(m); };
     });
   }
+  // 업무앱이 새 버전을 알려 주면 화면을 새로 불러옴 (입력 중이 아닐 때만 앱이 보냄)
+  window.addEventListener('message', function (e) {
+    if (!/(^https:\/\/script\.google\.com$)|(\.googleusercontent\.com$)/.test(e.origin || '')) return;
+    if (!e.data || e.data.hbyh !== 'reload') return;
+    var f = document.getElementById('app'); if (f && f.src) f.src = f.src;
+  });
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(function () {});
 })();
 </script>
